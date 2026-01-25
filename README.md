@@ -1,9 +1,5 @@
 # Image Transformation Service
 
-A full-stack application that removes image backgrounds using AI and flips them horizontally. Built with Next.js, TypeScript, and modern best practices.
-
-## Live Demo
-
 🔗 **[View Live Application](https://your-deployment-url.vercel.app)**
 
 ## Features
@@ -211,22 +207,4 @@ Deletes have a 5-second grace period. The UI updates immediately (optimistic upd
 ### Type Safety
 All API endpoints have typed request/response interfaces. Environment variables are validated at startup using Zod.
 
-## Deployment
 
-### Vercel (Recommended)
-
-1. Push to GitHub
-2. Import project in [Vercel](https://vercel.com)
-3. Add environment variables
-4. Deploy
-
-### Other Platforms
-
-The app can be deployed anywhere that supports Next.js:
-- AWS Amplify
-- Railway
-- Render
-
-## License
-
-MIT

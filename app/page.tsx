@@ -201,7 +201,7 @@ export default function Home() {
   const isSelectedProcessing = selectedImage?.status === "processing";
 
   return (
-    <main className="min-h-screen bg-[#FAFAFA]">
+    <main className="min-h-screen">
       <motion.div 
         className="max-w-4xl mx-auto px-4 py-12"
         initial={{ opacity: 0 }}
