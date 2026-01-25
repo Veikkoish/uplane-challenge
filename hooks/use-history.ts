@@ -67,10 +67,8 @@ export function useHistory() {
     
     const timeoutId = setTimeout(async () => {
       try {
-        await fetch("/api/delete", {
+        await fetch(`/api/images/${encodeURIComponent(item.publicId)}`, {
           method: "DELETE",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ publicId: item.publicId }),
         });
         pendingDeletes.current.delete(item.publicId);
       } catch {

@@ -1,29 +1,27 @@
 import { NextRequest } from "next/server";
-import { deleteSchema } from "@/lib/validations";
 import { deleteImage } from "@/services/storage.service";
 import { successResponse, handleApiError, errorResponse } from "@/lib/api-response";
 import { DeleteResponse } from "@/types/api";
 
+interface RouteParams {
+  params: Promise<{ publicId: string[] }>;
+}
+
 /**
- * DELETE /api/delete
+ * DELETE /api/images/[...publicId]
  * 
  * Deletes both the processed and original images from cloud storage.
- * Requires the publicId of the processed image.
+ * Uses catch-all route to handle publicIds with slashes (e.g., "image-transform/123-file")
  */
-export async function DELETE(request: NextRequest) {
+export async function DELETE(request: NextRequest, { params }: RouteParams) {
   try {
-    const body = await request.json();
+    const { publicId: publicIdParts } = await params;
+    const publicId = publicIdParts.join("/");
     
-    const validation = deleteSchema.safeParse(body);
-    if (!validation.success) {
-      return errorResponse(
-        "VALIDATION_ERROR",
-        validation.error.issues[0].message,
-        400
-      );
+    if (!publicId) {
+      return errorResponse("VALIDATION_ERROR", "Public ID is required", 400);
     }
 
-    const { publicId } = validation.data;
     await deleteImage(publicId);
 
     const response: DeleteResponse = {

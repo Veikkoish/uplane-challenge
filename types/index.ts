@@ -1,6 +1,7 @@
 export type BgService = "removebg" | "photoroom" | "slazzer";
 
-export type ProcessingStage = "uploading" | "removing-bg" | "flipping" | "done";
+// Only tracks actual state - display stages are simulated in ProcessingStatus component
+export type ProcessingStage = "uploading" | "done";
 
 export interface HistoryItem {
   id: string;

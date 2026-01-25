@@ -3,7 +3,6 @@ import { BgService } from "@/types";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-const VALID_SERVICES: BgService[] = ["removebg", "photoroom", "slazzer"];
 
 export const fileSchema = z.instanceof(File).refine(
   (file) => file.size <= MAX_FILE_SIZE,
@@ -14,10 +13,6 @@ export const fileSchema = z.instanceof(File).refine(
 );
 
 export const serviceSchema = z.enum(["removebg", "photoroom", "slazzer"]).default("removebg");
-
-export const deleteSchema = z.object({
-  publicId: z.string().min(1, "Public ID is required"),
-});
 
 export function validateUpload(formData: FormData): { 
   file: File; 
@@ -35,5 +30,3 @@ export function validateUpload(formData: FormData): {
   
   return { file: validatedFile, service: validatedService };
 }
-
-export type DeleteInput = z.infer<typeof deleteSchema>;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { toast } from "sonner";
 import { ImageItem, BgService, HistoryItem } from "@/types";
 
@@ -13,6 +13,19 @@ export function useImageProcessing({ bgService, onProcessed }: UseImageProcessin
   const [images, setImages] = useState<ImageItem[]>([]);
   const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
   const processingAbort = useRef<Map<string, AbortController>>(new Map());
+  
+  // Track all created object URLs for cleanup on unmount
+  const createdUrls = useRef<Set<string>>(new Set());
+  
+  // Cleanup all object URLs on unmount
+  useEffect(() => {
+    return () => {
+      createdUrls.current.forEach(url => URL.revokeObjectURL(url));
+      createdUrls.current.clear();
+      processingAbort.current.forEach(controller => controller.abort());
+      processingAbort.current.clear();
+    };
+  }, []);
 
   const selectedImage = images.find(img => img.id === selectedImageId);
   const anyProcessing = images.some(img => img.status === "processing");
@@ -83,13 +96,17 @@ export function useImageProcessing({ bgService, onProcessed }: UseImageProcessin
   const addImages = useCallback((files: File[]) => {
     const filesToAdd = files.slice(0, 10 - images.length);
     
-    const newImages: ImageItem[] = filesToAdd.map(file => ({
-      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}-${file.name}`,
-      file,
-      preview: URL.createObjectURL(file),
-      status: "processing" as const,
-      stage: "uploading" as const,
-    }));
+    const newImages: ImageItem[] = filesToAdd.map(file => {
+      const preview = URL.createObjectURL(file);
+      createdUrls.current.add(preview);
+      return {
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}-${file.name}`,
+        file,
+        preview,
+        status: "processing" as const,
+        stage: "uploading" as const,
+      };
+    });
 
     if (newImages.length > 0) {
       setImages(prev => [...prev, ...newImages]);
@@ -112,6 +129,7 @@ export function useImageProcessing({ bgService, onProcessed }: UseImageProcessin
     const img = images.find(i => i.id === imageId);
     if (img) {
       URL.revokeObjectURL(img.preview);
+      createdUrls.current.delete(img.preview);
     }
     
     setImages(prev => prev.filter(i => i.id !== imageId));
@@ -125,7 +143,10 @@ export function useImageProcessing({ bgService, onProcessed }: UseImageProcessin
   const clearAll = useCallback(() => {
     processingAbort.current.forEach(controller => controller.abort());
     processingAbort.current.clear();
-    images.forEach(img => URL.revokeObjectURL(img.preview));
+    images.forEach(img => {
+      URL.revokeObjectURL(img.preview);
+      createdUrls.current.delete(img.preview);
+    });
     setImages([]);
     setSelectedImageId(null);
   }, [images]);

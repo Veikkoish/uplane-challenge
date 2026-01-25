@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import { useEffect, useState, useMemo } from "react";
 import { ProcessingStage } from "@/types";
 
+// Internal display stages for visual feedback (simulated timing)
+type DisplayStage = "uploading" | "removing-bg" | "flipping" | "finishing";
+
 interface ProcessingStatusProps {
   stage: ProcessingStage;
 }
@@ -35,7 +38,7 @@ function WaveDots() {
 }
 
 export function ProcessingStatus({ stage }: ProcessingStatusProps) {
-  const [displayStage, setDisplayStage] = useState<"uploading" | "removing-bg" | "flipping" | "finishing">("uploading");
+  const [displayStage, setDisplayStage] = useState<DisplayStage>("uploading");
   const [timerComplete, setTimerComplete] = useState(false);
   
   const reallyDone = stage === "done";
