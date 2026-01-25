@@ -22,9 +22,7 @@ export function Header({ bgService, setBgService, disabled }: HeaderProps) {
         <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-1 tracking-tight">
           Image <span className="text-blue-900">Processor</span>
         </h1>
-        <p className="text-slate-500">
-          Removes background and flips image
-        </p>
+        <p className="text-slate-500">Remove background and flip image</p>
       </div>
       <ServiceSelector
         value={bgService}

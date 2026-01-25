@@ -4,10 +4,15 @@ import { motion } from "framer-motion";
 import { ProcessingStatus } from "@/components/processing-status";
 import { ImageItem } from "@/types";
 
+interface Dimensions {
+  width: number;
+  height: number;
+}
+
 interface ImagePreviewProps {
   image: ImageItem;
   displayUrl: string;
-  dimensions: { width: number; height: number } | null;
+  dimensions: Dimensions | null;
   showOriginal: boolean;
   isProcessing: boolean;
 }

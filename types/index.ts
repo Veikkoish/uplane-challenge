@@ -1,7 +1,11 @@
+/** Available background removal services */
 export type BgService = "removebg" | "photoroom" | "slazzer";
 
-// Only tracks actual state - display stages are simulated in ProcessingStatus component
+/** Processing stages (display stages are simulated in ProcessingStatus) */
 export type ProcessingStage = "uploading" | "done";
+
+/** Image processing status */
+export type ImageStatus = "processing" | "done" | "error";
 
 export interface HistoryItem {
   id: string;
@@ -12,9 +16,10 @@ export interface HistoryItem {
 
 export interface ImageItem {
   id: string;
-  file: File | null; // null when loaded from history
+  /** null when loaded from history */
+  file: File | null;
   preview: string;
-  status: "processing" | "done" | "error";
+  status: ImageStatus;
   stage: ProcessingStage;
   resultUrl?: string;
   resultPublicId?: string;

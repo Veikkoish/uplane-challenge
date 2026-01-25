@@ -9,11 +9,11 @@ interface ServiceOption {
   description: string;
 }
 
-const SERVICES: ServiceOption[] = [
+const SERVICES: readonly ServiceOption[] = [
   { id: "removebg", name: "Remove.bg", description: "General purpose" },
   { id: "photoroom", name: "PhotoRoom", description: "Objects & products" },
   { id: "slazzer", name: "Slazzer", description: "Complex backgrounds" },
-];
+] as const;
 
 interface ServiceSelectorProps {
   value: BgService;

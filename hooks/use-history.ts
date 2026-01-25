@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { HistoryItem, PendingDelete } from "@/types";
 import { UndoToast } from "@/components/undo-toast";
-import React from "react";
 
 export function useHistory() {
   const [history, setHistory] = useState<HistoryItem[]>([]);

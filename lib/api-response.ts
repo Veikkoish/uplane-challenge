@@ -2,16 +2,12 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { ApiError, ErrorCode } from "@/types/api";
 
-/**
- * Creates a successful JSON response
- */
+/** Creates a successful JSON response */
 export function successResponse<T>(data: T, status = 200) {
   return NextResponse.json({ success: true, data }, { status });
 }
 
-/**
- * Creates an error JSON response with consistent structure
- */
+/** Creates an error JSON response with consistent structure */
 export function errorResponse(
   code: ErrorCode,
   message: string,
@@ -24,9 +20,7 @@ export function errorResponse(
   return NextResponse.json({ success: false, error }, { status });
 }
 
-/**
- * Maps common errors to appropriate API responses
- */
+/** Maps common errors to appropriate API responses */
 export function handleApiError(error: unknown) {
   console.error("[API Error]", error);
 

@@ -2,16 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { 
-  Download, 
-  Copy, 
-  Check, 
-  Trash2, 
-  Plus, 
-  ExternalLink, 
-  Eye, 
-  EyeOff 
-} from "lucide-react";
+import { Download, Copy, Check, Trash2, Plus, ExternalLink, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ActionButtonsProps {
@@ -36,12 +27,12 @@ export function ActionButtons({
   const handleDownload = async () => {
     const response = await fetch(resultUrl);
     const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "transformed-image.png";
-    a.click();
-    window.URL.revokeObjectURL(url);
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = "transformed-image.png";
+    link.click();
+    URL.revokeObjectURL(blobUrl);
   };
 
   const handleCopy = async () => {

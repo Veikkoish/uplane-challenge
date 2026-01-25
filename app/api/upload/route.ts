@@ -5,14 +5,7 @@ import { validateUpload } from "@/lib/validations";
 import { successResponse, handleApiError } from "@/lib/api-response";
 import { UploadResponse } from "@/types/api";
 
-/**
- * POST /api/upload
- * 
- * Processes an uploaded image by:
- * 1. Removing the background using AI (with fallback services)
- * 2. Flipping the image horizontally
- * 3. Uploading both original and processed to cloud storage
- */
+/** POST /api/upload - Removes background, flips image, uploads to cloud storage */
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();

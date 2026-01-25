@@ -100,7 +100,7 @@ export function useImageProcessing({ bgService, onProcessed }: UseImageProcessin
       const preview = URL.createObjectURL(file);
       createdUrls.current.add(preview);
       return {
-        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}-${file.name}`,
+        id: `${Date.now()}-${Math.random().toString(36).substring(2, 11)}-${file.name}`,
         file,
         preview,
         status: "processing" as const,

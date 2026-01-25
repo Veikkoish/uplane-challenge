@@ -4,7 +4,7 @@ import { useDropzone, FileRejection } from "react-dropzone";
 import { toast } from "sonner";
 import { Upload } from "lucide-react";
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 const MAX_FILES = 10;
 
 const ACCEPTED_TYPES = {
@@ -32,7 +32,7 @@ export function DropZone({ onDrop, disabled }: DropZoneProps) {
       });
     },
     accept: ACCEPTED_TYPES,
-    maxSize: MAX_FILE_SIZE,
+    maxSize: MAX_FILE_SIZE_BYTES,
     multiple: true,
     maxFiles: MAX_FILES,
     disabled,

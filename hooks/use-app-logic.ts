@@ -39,9 +39,9 @@ export function useAppLogic() {
   const hasImages = images.length > 0;
   const isSelectedProcessing = selectedImage?.status === "processing";
 
-  const displayImage = showOriginal && selectedImage?.preview 
-    ? selectedImage.preview 
-    : (resultUrl || selectedImage?.preview);
+  const displayImage = showOriginal && selectedImage?.preview
+    ? selectedImage.preview
+    : resultUrl ?? selectedImage?.preview;
 
   const handleDelete = useCallback(() => {
     if (!resultPublicId || !selectedImage) return;

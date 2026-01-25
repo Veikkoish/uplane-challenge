@@ -62,14 +62,17 @@ async function uploadToFolder(
  * @param filename - Original filename (used to generate public ID)
  * @returns URLs and public IDs for both images
  */
+/** Sanitizes a filename for use as a Cloudinary public ID */
+function sanitizeFilename(filename: string): string {
+  return filename.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9-_]/g, "_");
+}
+
 export async function uploadImagePair(
   originalBuffer: Buffer,
   processedBuffer: Buffer,
   filename: string
 ): Promise<UploadPairResult> {
-  // Generate a unique base ID that links original and processed
-  const sanitizedName = filename.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9-_]/g, "_");
-  const baseId = `${Date.now()}-${sanitizedName}`;
+  const baseId = `${Date.now()}-${sanitizeFilename(filename)}`;
   
   console.log(`[StorageService] Uploading image pair with baseId: ${baseId}`);
   
@@ -92,8 +95,7 @@ export async function uploadImage(
   imageBuffer: Buffer,
   filename: string
 ): Promise<UploadResult> {
-  const sanitizedName = filename.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9-_]/g, "_");
-  const publicId = `${Date.now()}-${sanitizedName}`;
+  const publicId = `${Date.now()}-${sanitizeFilename(filename)}`;
   return uploadToFolder(imageBuffer, FOLDERS.PROCESSED, publicId);
 }
 

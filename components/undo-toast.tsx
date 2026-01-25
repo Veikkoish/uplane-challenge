@@ -17,8 +17,8 @@ export function UndoToast({ message, onUndo, duration = 5000 }: UndoToastProps) 
       exit={{ opacity: 0, y: 20, scale: 0.95 }}
       className="relative flex items-center gap-3 bg-slate-800 text-white pl-4 pr-2 py-2 rounded-full shadow-lg overflow-hidden min-w-[200px]"
     >
-      {/* Countdown progress bar */}
       <motion.div
+        aria-hidden
         className="absolute bottom-0 left-0 h-[3px] bg-amber-400"
         initial={{ width: "100%" }}
         animate={{ width: "0%" }}

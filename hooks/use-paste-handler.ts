@@ -2,10 +2,8 @@
 
 import { useEffect } from "react";
 
-export function usePasteHandler(
-  onPaste: (files: File[]) => void,
-  disabled: boolean
-) {
+/** Handles paste events for image files */
+export function usePasteHandler(onPaste: (files: File[]) => void, disabled: boolean) {
   useEffect(() => {
     const handlePaste = (e: ClipboardEvent) => {
       if (disabled) return;

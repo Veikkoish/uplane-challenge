@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 
+/** Maximum preview image dimension in pixels */
 const PREVIEW_MAX_SIZE = 500;
 
 interface Dimensions {

@@ -94,10 +94,7 @@ const serviceMap: Record<BgService, (buffer: Buffer) => Promise<Buffer>> = {
   slazzer: removeBackgroundWithSlazzer,
 };
 
-/** 
- * Fallback order when a service fails.
- * Ensures resilience if one API is down or rate-limited.
- */
+/** Fallback order when a service fails (resilience for rate-limits/outages) */
 const fallbackOrder: Record<BgService, BgService[]> = {
   removebg: ["photoroom", "slazzer"],
   photoroom: ["removebg", "slazzer"],
@@ -136,12 +133,7 @@ export async function removeBackground(
   throw new Error(`All background removal services failed:\n${errors.join("\n")}`);
 }
 
-/**
- * Flips an image horizontally using Sharp.
- * 
- * @param imageBuffer - The raw image data
- * @returns The flipped image buffer
- */
+/** Flips an image horizontally using Sharp */
 export async function flipHorizontal(imageBuffer: Buffer): Promise<Buffer> {
   return sharp(imageBuffer).flop().toBuffer();
 }
